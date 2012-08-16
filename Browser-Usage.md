@@ -1,21 +1,18 @@
-
 ## First off
 
-I have every intention of maintaining and improving the browser support for Toffee, but no one has really told me they're using it yet.  So please let me know (a) if you are, and (b) what additions you'd like.
+I have every intention of maintaining and improving the browser support for Toffee, but no one has told me they're using it in the browser yet.  So please let me know (a) if you are, and (b) what additions you'd like.
 
 ## The basic idea
 
-The `toffee` command-line program compiles your .toffee templates into a .js file, which you can include in your website.
+The `toffee` command-line program compiles your .toffee templates into a .js file.
 
-## Installing
+## Prerequisite
 
-To install the `toffee` program, use `npm`, which comes with NodeJs:
+If you haven't yet, install the `toffee` program:
 
 ```bash
 npm install -g toffee
 ```
-
-Throw a `sudo` in there, if you like to do things as root.
 
 ### Getting help
 
@@ -47,10 +44,8 @@ Now, let's say you have a template, _foo.toffee_, which sits in `<some_dir>/blea
 
 I will add support for this as soon as someone asks for it. However, there are certain disadvantages to this method, so I don't use it:
 
-* Disadvantage #1: all the JS files will need some overhead JS (definition of partial, escape functions, etc.), or you'll have to include a secondary `toffee.js` file that defines them. This just seems like extra junk.
-* Disadvantage #2: in the call the compiler you'll have to explain what the base path is of all your templates, so the templates can include each other. (e.g., when one template tries to include '../foo/bar.toffee')
-* Disadvantage #3: It's more work for you, since you'll need to selectively include template files around your site.
+* Disadvantage #1: all the JS files will need some overhead JS (definition of partial, escape functions, etc.), or you'll have to include a secondary `toffee.js` file that defines them. Both solutions are kind of annoying.
+* Disadvantage #2: in the call the compiler you'll have to pass the base path of all your templates, so the templates can include each other with relative paths. (e.g., `partial '../foo.toffee'` needs to mean something.)
+* Disadvantage #3: It's more work for you, since you'll need to include template files selectively where needed.
 
-For these reasons, I haven't bothered with it yet, but it's not a terrible addition.
-
-
+For these reasons, I haven't bothered with it yet, but if you have hundreds of template files, you might want this to avoid a large consolidated file. In that case, let me know.
