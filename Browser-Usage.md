@@ -56,10 +56,6 @@ If called with `-m`, Toffee will minimize the output JavaScript by a considerabl
 
 If called with `-p`, Toffee will print its output. `-p` and `-o` can be used together, if you want.
 
-### Outputting CoffeeScript instead of JavaScript
-
-If called with `-c`, Toffee will output CoffeeScript instead of JavaScript. 
-
 ### Rendering separate `.js` files for each `.toffee` file
 
 I will add support for this as soon as someone asks for it. However, there are certain disadvantages to this method, so I don't use it:
