@@ -40,6 +40,10 @@ Now, let's say you have a template, _foo.toffee_, which sits in `<some_dir>/blea
 </script>
 ```
 
+Note how templates are accessed relative to the base (compilation root) path? This is important, as it's what allows partials to work. If `/foo/bar/car.toffee` calls `partial "../roar.toffee"`, the toffee library will know this refers to `toffee.templates["/foo/roar.toffee"]`. 
+
+In other words, partials work the same server-side and in the browser.
+
 ### Rendering separate `.js` files for each `.toffee` file
 
 I will add support for this as soon as someone asks for it. However, there are certain disadvantages to this method, so I don't use it:
