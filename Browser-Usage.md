@@ -11,25 +11,25 @@ The `toffee` command-line program compiles your .toffee templates into a .js fil
 If you haven't yet, install the `toffee` program:
 
 ```bash
-npm install -g toffee
+> npm install -g toffee
 ```
 
 ### Getting help
 
 At any time, this will get you basic help:
 ```
-toffee --help
+> toffee --help
 ```
 
 ### The simplest example
 
 ```
-toffee <some_dir> -o my_templates.js
+> toffee some_dir -o my_templates.js
 ```
 
-This recursively hunts for all `.toffee` files in _some_dir_, compiles all of them into JS, includes a certain amount of overhead (defining toffee's escape functions, partial function, etc.), and dumps the output into _my_templates.js_
+This recursively hunts for all `.toffee` files in _some_dir_, compiling all of them into one beautiful _my_templates.js_ file. That file is a standalone engine. Including it in a page exposes all your templates.
 
-Now, let's say you have a template, _foo.toffee_, which sits in `<some_dir>/bleah/foo.toffee.` Using it is easy:
+Let's say you want to render `<some_dir>/bleah/foo.toffee.`
 
 ```html
 <script src="my_templates.js"></script>
@@ -40,9 +40,25 @@ Now, let's say you have a template, _foo.toffee_, which sits in `<some_dir>/blea
 </script>
 ```
 
-Note how templates are accessed relative to the base (compilation root) path? This is important, as it's what allows partials to work. If `/foo/bar/car.toffee` calls `partial "../roar.toffee"`, the toffee library will know this refers to `toffee.templates["/foo/roar.toffee"]`. 
+Note how templates are referred to relative to the base (compilation root) path. This is important, as it allows partials with relative paths to work.
 
-In other words, partials work the same server-side and in the browser.
+Simply put, this way partials work the same server-side and in the browser.
+
+### Minimizing output (a smaller JS file)
+
+If called with `-m`, Toffee will minimize the output JavaScript by a considerable amount. This is turned off by default to make any runtime bugs in your CoffeeScript easier to debug.
+
+```
+> toffee -m some_dir -o minimized_templates.js
+```
+
+### Piping to stdout instead of an output file
+
+If called with `-p`, Toffee will print its output. `-p` and `-o` can be used together, if you want.
+
+### Outputting CoffeeScript instead of JavaScript
+
+If called with `-c`, Toffee will output CoffeeScript instead of JavaScript. 
 
 ### Rendering separate `.js` files for each `.toffee` file
 
