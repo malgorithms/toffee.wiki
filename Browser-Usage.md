@@ -52,7 +52,9 @@ Usage is almost identical, except you then have to include the templates you wan
 </script>
 ```
 
-## Advanced: excluding headers to shrink file size.
+## Advanced Stuff
+
+### Excluding headers to shrink file size
 
 In both of the above examples, those js files have ~2kB of boilerplate JS that's part of the toffee engine. You can exclude those headers with `-n`
 
@@ -71,7 +73,7 @@ However, you then need to provide the toffee.js file yourself, which is provided
 </script>
 ```
 
-## Advanced: minimizing JS with uglifyJS
+### Minimizing JS with uglifyJS
 
 Passing `-m` will make your .js files much smaller:
 
@@ -81,7 +83,7 @@ Passing `-m` will make your .js files much smaller:
 
 This comes at two costs, however: compilation takes longer, and debugging your templates is much harder. It's advised to save this for production.
 
-## Advanced: outputting CoffeeScript instead of JS
+### Outputting CoffeeScript instead of JS
 
 Pass `-c` to output `.coffee` files instead.
 
@@ -89,7 +91,7 @@ Pass `-c` to output `.coffee` files instead.
 > toffee some_dir -c -o coffee_out/
 ```
 
-## Advanced: outputting to stdout
+### Outputting to stdout
 
 Pass `-p` to print to standard output instead of outputting to a file. It can be stimulating to pair this with `-c` mentioned above, to see what CoffeeScript `toffee` generates.
 
@@ -97,7 +99,7 @@ Pass `-p` to print to standard output instead of outputting to a file. It can be
 > toffee some_dir -p -c
 ```
 
-## Advanced: specifying a bundle path to avoid collisions and allow cross-compilation includes/partials
+### Specifying a bundle path to avoid collisions and allow cross-compilation includes/partials
 
 If you call toffee 2 times from the command line to compile 2 different files or directories, you should consider passing a bundle path, so that (1) a template in dir1 can include a template in dir2, and (2) you can avoid a problem if dir1/foo.toffee and dir2/foo.toffee both exist.
 
