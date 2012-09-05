@@ -15,7 +15,7 @@ At any time, this will get you basic help:
 > toffee --help
 ```
 
-### The simplest example
+### Simple Option #1 - Compile everything into one .js file
 
 ```bash
 > toffee some_dir -o my_templates.js
@@ -34,7 +34,7 @@ Let's say you want to render `<some_dir>/bleah/foo.toffee.`
 
 Note how templates are referred to relative to the base (compilation root) path. This is important, as it allows partials with relative paths to work.
 
-### Compiling as separate .js files
+### Simple Option #2 - Compile separate .js files
 
 If you call `toffee` with -d <dirname>, it will compile your input file(s) into individual .js files, mirroring the directory structure of the input. See:
 
