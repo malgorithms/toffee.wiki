@@ -91,10 +91,10 @@ Pass `-c` to output `.coffee` files instead.
 
 ## Advanced: outputting to stdout
 
-Pass `-p` to print to standard output instead of outputting to a file.
+Pass `-p` to print to standard output instead of outputting to a file. It can be stimulating to pair this with `-c` mentioned above, to see what CoffeeScript `toffee` generates.
 
 ```bash
-> toffee some_dir -p
+> toffee some_dir -p -c
 ```
 
 ## Advanced: specifying a bundle path to avoid collisions and allow cross-compilation includes/partials
