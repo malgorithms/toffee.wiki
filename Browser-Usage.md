@@ -1,5 +1,4 @@
-
-`toffee` is a command-line program that compiles your .toffee templates into .js files you can use in the browser. For your convenience, there are a variety of ways you can compile. For example, an entire project can be compiled into a single `.js` file, or directories or templates can be compiled into separate files.  Further, even if templates are provided in separate .js files, they may use each other via the `partial` command, so long as both .js files are included in the page.
+`toffee` is a command-line program that compiles your .toffee templates into .js files you can use in the browser. For your convenience, there are both simple and advanced ways to use it. Most of the advanced features center around performance, while still allowing templates to include each other via the `partial` command.
 
 ## Prerequisite
 
@@ -22,22 +21,18 @@ At any time, this will get you basic help:
 > toffee some_dir -o my_templates.js
 ```
 
-This recursively hunts for all `.toffee` files in _some_dir_, compiling all of them into one beautiful _my_templates.js_ file. That file is a standalone engine. Including it in a page exposes all your templates.
+This recursively hunts for all `.toffee` files in _some_dir_, compiling all of them into one self-contained _my_templates.js_ file. That file is a standalone engine. Including it in a page exposes all your templates.
 
 Let's say you want to render `<some_dir>/bleah/foo.toffee.`
 
 ```html
 <script src="my_templates.js"></script>
 <script>
-  var some_vars = /* whatever */ ;
-  var output = toffee.templates["/bleah/foo.toffee"].pub(some_vars);
-  doSomethingWith(output);
+  var some_html = toffee.templates["/bleah/foo.toffee"].pub(some_vars);
 </script>
 ```
 
 Note how templates are referred to relative to the base (compilation root) path. This is important, as it allows partials with relative paths to work.
-
-Simply put, this way partials work the same server-side and in the browser.
 
 ### Compiling as separate .js files
 
@@ -47,37 +42,96 @@ If you call `toffee` with -d <dirname>, it will compile your input file(s) into 
 > toffee some_dir -d output_templates
 ```
 
-This works identically to the standalone example, above, except that you selectively can include the templates you want. For example, here's how you'd use that output.
+Usage is almost identical, except you then have to include the templates you want in the browser. If foo.toffee uses bar.toffee, make sure to include that too.
 
 ```html
 <script src="output_templates/bleah/foo.js"></script>
 <script src="output_templates/bleah/bar.js"></script>
 <script>
-  var output1 = toffee.templates["/bleah/foo.toffee"].pub(some_vars1);
-  var output2 = toffee.templates["/bleah/bar.toffee"].pub(some_vars2);
-  doSomethingWith(output1, output2);
+  var some_html = toffee.templates["/bleah/foo.toffee"].pub(some_vars);
 </script>
 ```
 
+## Advanced: excluding headers to shrink file size.
 
-### Minimizing output (a smaller JS file)
+In both of the above examples, those js files have ~2kB of boilerplate JS that's part of the toffee engine. You can exclude those headers with `-n`
 
-If called with `-m`, Toffee will minimize the output JavaScript by a considerable amount. This is turned off by default to make any runtime bugs in your CoffeeScript easier to debug.
-
+```bash
+> toffee some_dir -n -d output_templates
 ```
-> toffee -m some_dir -o minimized_templates.js
+
+However, you then need to provide the toffee.js file yourself, which is provided in this repository.
+
+```html
+<script src="toffee.js"></script>
+<script src="output_templates/bleah/foo.js"></script>
+<script src="output_templates/bleah/bar.js"></script>
+<script>
+  var some_html = toffee.templates["/bleah/foo.toffee"].pub(some_vars);
+</script>
 ```
 
-### Piping to stdout instead of an output file
+## Advanced: minimizing JS with uglifyJS
 
-If called with `-p`, Toffee will print its output. `-p` and `-o` can be used together, if you want.
+Passing `-m` will make your .js files much smaller:
 
-### Rendering separate `.js` files for each `.toffee` file
+```bash
+> toffee some_dir -m -d output_templates
+```
 
-I will add support for this as soon as someone asks for it. However, there are certain disadvantages to this method, so I don't use it:
+This comes at two costs, however: compilation takes longer, and debugging your templates is much harder. It's advised to save this for production.
 
-* Disadvantage #1: all the JS files will need some overhead JS (definition of partial, escape functions, etc.), or you'll have to include a secondary `toffee.js` file that defines them. Both solutions are kind of annoying.
-* Disadvantage #2: in the call the compiler you'll have to pass the base path of all your templates, so the templates can include each other with relative paths. (e.g., `partial '../foo.toffee'` needs to mean something.)
-* Disadvantage #3: It's more work for you, since you'll need to include template files selectively where needed.
+## Advanced: outputting CoffeeScript instead of JS
 
-For these reasons, I haven't bothered with it yet, but if you have hundreds of template files, you might want this to avoid a large consolidated file. In that case, let me know.
+Pass `-c` to output `.coffee` files instead.
+
+```bash
+> toffee some_dir -c -o coffee_out/
+```
+
+## Advanced: outputting to stdout
+
+Pass `-p` to print to standard output instead of outputting to a file.
+
+```bash
+> toffee some_dir -p
+```
+
+## Advanced: specifying a bundle path to avoid collisions and allow cross-compilation includes/partials
+
+If you call toffee 2 times from the command line to compile 2 different files or directories, you should consider passing a bundle path, so that (1) a template in dir1 can include a template in dir2, and (2) you can avoid a problem if dir1/foo.toffee and dir2/foo.toffee both exist.
+
+```bash
+> toffee democrats/   -b political_templates -o democrats.js
+> toffee republicans/ -b political_templates -o republicans.js
+```
+
+This places templates inside `toffee.templates["/political_templates/...`
+
+For example:
+
+```html
+<script src="democrats.js"></script>
+<script src="republicans.js"></script>
+<script>
+  var output = toffee.templates["/political_templates/democrats/foo/bar.toffee"].pub(some_vars);
+</script>
+```
+
+This allows templates in democrats.js to refer to templates in republicans.js, since they now have relative paths to each other.
+
+If you're using templates both server and browser-side, your goal with a bundle path should be to keep relative paths the same as the source. If you follow this convention, partials will be exactly the same in the browser and on the server, and your templates will work everywhere.
+
+The most common use of a bundle path is just to pass common parent directories when compiling. For example, if you have a _/templates/_ directory, and you want to compile _/templates/components/_ and _/templates/foo/bar/_ into two separate bundles, you might do this:
+
+```bash
+> toffee templates/components/  -b templates/ -o components.js
+> toffee templates/foo/bar/ -b templates/foo/ -o bar.js
+```
+
+If you include _components.js_ and _bar.js_ in a browser, it will put your templates in relatively appropriate places in the JS:
+
+toffee.templates["/templates/components/..."]
+toffee.templates["/templates/foo/bar/..."]
+
+
