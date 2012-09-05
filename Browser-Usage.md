@@ -1,10 +1,5 @@
-## First off
 
-I have every intention of maintaining and improving the browser support for Toffee, but no one has told me they're using it in the browser yet.  So please let me know (a) if you are, and (b) what additions you'd like.
-
-## The basic idea
-
-The `toffee` command-line program compiles your .toffee templates into a .js file.
+`toffee` is a command-line program that compiles your .toffee templates into .js files you can use in the browser. For your convenience, there are a variety of ways you can compile. For example, an entire project can be compiled into a single `.js` file, or directories or templates can be compiled into separate files.  Further, even if templates are provided in separate .js files, they may use each other via the `partial` command, so long as both .js files are included in the page.
 
 ## Prerequisite
 
@@ -23,7 +18,7 @@ At any time, this will get you basic help:
 
 ### The simplest example
 
-```
+```bash
 > toffee some_dir -o my_templates.js
 ```
 
@@ -43,6 +38,27 @@ Let's say you want to render `<some_dir>/bleah/foo.toffee.`
 Note how templates are referred to relative to the base (compilation root) path. This is important, as it allows partials with relative paths to work.
 
 Simply put, this way partials work the same server-side and in the browser.
+
+### Compiling as separate .js files
+
+If you call `toffee` with -d <dirname>, it will compile your input file(s) into individual .js files, mirroring the directory structure of the input. See:
+
+```bash
+> toffee some_dir -d output_templates
+```
+
+This works identically to the standalone example, above, except that you selectively can include the templates you want. For example, here's how you'd use that output.
+
+```html
+<script src="output_templates/bleah/foo.js"></script>
+<script src="output_templates/bleah/bar.js"></script>
+<script>
+  var output1 = toffee.templates["/bleah/foo.toffee"].pub(some_vars1);
+  var output2 = toffee.templates["/bleah/bar.toffee"].pub(some_vars2);
+  doSomethingWith(output1, output2);
+</script>
+```
+
 
 ### Minimizing output (a smaller JS file)
 
