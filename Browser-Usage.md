@@ -120,18 +120,18 @@ For example:
 
 This allows templates in democrats.js to refer to templates in republicans.js, since they now have relative paths to each other.
 
-If you're using templates both server and browser-side, your goal with a bundle path should be to keep relative paths the same as the source. If you follow this convention, partials will be exactly the same in the browser and on the server, and your templates will work everywhere.
+If you're using templates both server and browser-side, your goal with a bundle path should be to keep relative paths the same as on the server. If you follow this convention, partials will be exactly the same in the browser and on the server, and your templates will work everywhere.
 
-The most common use of a bundle path is just to pass common parent directories when compiling. For example, if you have a _/templates/_ directory, and you want to compile _/templates/components/_ and _/templates/foo/bar/_ into two separate bundles, you might do this:
+For example, if you have a `/templates/` directory, and you want to compile `/templates/components/` and `/templates/foo/bar/` separately into bundles, you should do this:
 
 ```bash
 > toffee templates/components/  -b templates/ -o components.js
 > toffee templates/foo/bar/ -b templates/foo/ -o bar.js
 ```
 
-If you include _components.js_ and _bar.js_ in a browser, it will put your templates in relatively appropriate places in the JS:
+This generates two files, `components.js` and `bar.js`. Including them both will define every template in the appropriate place:
 
+```
 toffee.templates["/templates/components/..."]
 toffee.templates["/templates/foo/bar/..."]
-
-
+```
