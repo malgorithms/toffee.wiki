@@ -1,10 +1,10 @@
 Welcome to the toffee wiki.
 
-The language syntax and usage is in the Readme:
+### All about the Language
 
-### [Readme (learn the language)](https://github.com/malgorithms/toffee/blob/master/README.md)
+ * [Read the Readme (learn the language)](https://github.com/malgorithms/toffee/blob/master/README.md)
 
-However, there are multiple scenarios where you can use Toffee. However, everyone has a different use case...So:
+### All about using Toffee
 
  * [Using Toffee in the Browser](https://github.com/malgorithms/toffee/wiki/Browser-Usage)
  * [Using Toffee in NodeJS](https://github.com/malgorithms/toffee/wiki/NodeJS-Usage)
