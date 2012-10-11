@@ -1,9 +1,12 @@
 Welcome to the toffee wiki.
 
-Almost everything you need is in the Readme:
+The language syntax and usage is in the Readme:
 
-### [Readme](https://github.com/malgorithms/toffee/blob/master/README.md)
+### [Readme (learn the language)](https://github.com/malgorithms/toffee/blob/master/README.md)
 
-However, there are lots of command-line options when compiling for the browser. So I'm putting that here in the wiki:
+However, there are multiple scenarios where you can use Toffee. However, everyone has a different use case...So:
 
-### [Browser Usage](https://github.com/malgorithms/toffee/wiki/Browser-Usage)
+ * [Using Toffee in the Browser](https://github.com/malgorithms/toffee/wiki/Browser-Usage)
+ * [Using Toffee in NodeJS](https://github.com/malgorithms/toffee/wiki/NodeJS-Usage)
+ * [Using Toffee in Express 3](https://github.com/malgorithms/toffee/wiki/Express3-Usage)
+ * [Using Toffee in Express 2](https://github.com/malgorithms/toffee/wiki/Express2-Usage)
