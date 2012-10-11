@@ -1,3 +1,7 @@
+
+ * [Wiki Home](https://github.com/malgorithms/toffee/wiki/Home)
+ * [Readme.md](https://github.com/malgorithms/toffee/blob/master/README.md)
+
 In any NodeJs program, you can use Toffee to publish any template and vars into a string.
 
 ## Prerequisite
