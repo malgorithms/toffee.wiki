@@ -8,9 +8,11 @@ If you haven't yet, install the `toffee` module:
 > npm install -g toffee
 ```
 
-## If you're using Express
+### If you're using Express
 
 Hold on!  First read [Using Toffee in Express](https://github.com/malgorithms/toffee/wiki/Home), which probably has what you need. Then come back here if you ever want direct access to publishing, independent of Express's calls to Toffee.
+
+## Usage
 
 ### Creating an engine and using it.
 
