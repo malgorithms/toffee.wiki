@@ -10,7 +10,7 @@ If you haven't yet, install the `toffee` module:
 
 ### If you're using Express
 
-Hold on!  First read [Using Toffee in Express](https://github.com/malgorithms/toffee/wiki/Home), which probably has what you need. Then come back here if you ever want direct access to publishing, independent of Express's calls to Toffee.
+Hold on!  Just read [Using Toffee in Express](https://github.com/malgorithms/toffee/wiki/Home), which probably has what you need. Then come back here if you ever want direct access to publishing, independent of Express's calls to Toffee.
 
 ## Usage
 
