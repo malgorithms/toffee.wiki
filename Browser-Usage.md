@@ -28,7 +28,7 @@ Let's say you want to render `<some_dir>/bleah/foo.toffee.`
 ```html
 <script src="my_templates.js"></script>
 <script>
-  var some_html = toffee.templates["/bleah/foo.toffee"].pub(some_vars);
+  var some_html = toffee.templates["/bleah/foo.toffee"].render(some_vars);
 </script>
 ```
 
@@ -48,7 +48,7 @@ Usage is almost identical, except you then have to include the templates you wan
 <script src="output_templates/bleah/foo.js"></script>
 <script src="output_templates/bleah/bar.js"></script>
 <script>
-  var some_html = toffee.templates["/bleah/foo.toffee"].pub(some_vars);
+  var some_html = toffee.templates["/bleah/foo.toffee"].render(some_vars);
 </script>
 ```
 
@@ -69,7 +69,7 @@ However, you then need to provide the toffee.js file yourself, which is provided
 <script src="output_templates/bleah/foo.js"></script>
 <script src="output_templates/bleah/bar.js"></script>
 <script>
-  var some_html = toffee.templates["/bleah/foo.toffee"].pub(some_vars);
+  var some_html = toffee.templates["/bleah/foo.toffee"].render(some_vars);
 </script>
 ```
 
@@ -116,7 +116,7 @@ For example:
 <script src="democrats.js"></script>
 <script src="republicans.js"></script>
 <script>
-  var output = toffee.templates["/political_templates/democrats/foo/bar.toffee"].pub(some_vars);
+  var output = toffee.templates["/political_templates/democrats/foo/bar.toffee"].render(some_vars);
 </script>
 ```
 
