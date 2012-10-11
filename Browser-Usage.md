@@ -137,3 +137,8 @@ This generates two files, `components.js` and `bar.js`. Including them both will
 toffee.templates["/templates/components/..."]
 toffee.templates["/templates/foo/bar/..."]
 ```
+
+## See Also
+
+ * [Wiki Home](https://github.com/malgorithms/toffee/wiki/Home)
+ * [Readme.md](https://github.com/malgorithms/toffee/blob/master/README.md)
