@@ -2,7 +2,7 @@ In any NodeJs program, you can use Toffee to publish any template and vars into 
 
 ## Prerequisite
 
-If you haven't yet, install the `toffee` program:
+If you haven't yet, install the `toffee` module:
 
 ```bash
 > npm install -g toffee
