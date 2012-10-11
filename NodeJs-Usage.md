@@ -1,7 +1,3 @@
-
- * [Wiki Home](https://github.com/malgorithms/toffee/wiki/Home)
- * [Readme.md](https://github.com/malgorithms/toffee/blob/master/README.md)
-
 In any NodeJs program, you can use Toffee to publish any template and vars into a string.
 
 ## Prerequisite
@@ -53,3 +49,8 @@ You can access the default engine directly with `toffee.render`
 toffee = require 'toffee'
 toffee.render 'foo.toffee', {title: "bar"}, (err, res) -> console.log res
 ```
+
+## See Also
+
+ * [Wiki Home](https://github.com/malgorithms/toffee/wiki/Home)
+ * [Readme.md](https://github.com/malgorithms/toffee/blob/master/README.md)
