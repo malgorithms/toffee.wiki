@@ -1,4 +1,3 @@
-
 ## Prerequisite
 
 If you haven't yet, install the `toffee` module:
@@ -7,6 +6,12 @@ If you haven't yet, install the `toffee` module:
 > npm install -g toffee
 ```
 
+Register .toffee files:
+
+```
+toffee      = require 'toffee'
+app.register '.toffee', toffee
+```
 
 ## See Also
 
