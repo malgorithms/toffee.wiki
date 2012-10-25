@@ -60,7 +60,7 @@ engine = new toffee.engine {
 For some classy reason, let's say you want to bold every var published to the page, and you don't want to worry about HTML safety:
 
 ```coffee-script
-engine.render 'foo.toffee, {
+engine.render 'foo.toffee', {
   title: "My test page"
   escape: (s) -> "<b>#{s}</b>"
 }, (err, res) ->
