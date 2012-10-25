@@ -31,6 +31,10 @@ engine.render 'some-file-2.toffee', {}, (err, res) -> console.log res
 
 ### Engine options:
 
+You have a bunch of options with your engine (how to handle errors, verbosity, all kinds of stuff). Follow the "Advanced Options" link at the bottom to read more.
+
+But here's an example:
+
 ```coffee-script
 engine = new toffee.engine {
    prettyPrintErrors: false # defaults to true 
@@ -54,3 +58,4 @@ toffee.render 'foo.toffee', {title: "bar"}, (err, res) -> console.log res
 
  * [Wiki Home](https://github.com/malgorithms/toffee/wiki/Home)
  * [Readme.md](https://github.com/malgorithms/toffee/blob/master/README.md)
+ * [Advanced Options](https://github.com/malgorithms/toffee/wiki/Advanced-Options)
