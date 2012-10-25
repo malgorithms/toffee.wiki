@@ -1,3 +1,35 @@
+### Render Options
+
+Passing these to a template is special:
+
+* `escape: function` : If you pass your own escape function (and leave autoEscape on in the engine), it will be used instead of the default. Your escape function should expect and return a string. Examples follow.
+
+### Render Examples
+
+Let's say you want to bold every var published to the page, and you don't want to worry about HTML safety:
+
+```coffee-script
+engine.render 'foo.toffee', {
+  title: "My test page"
+  escape: (s) -> "<b>#{s}</b>"
+}, (err, res) ->
+  # do something with err, res
+```
+
+Or, if you're using Express, just assign a variable, 'escape' in your route
+
+```coffee-script
+#
+# GET home page. index.js
+#
+
+exports.index = (req, res) ->
+  res.render 'index', { 
+    title: 'Express' 
+    escape: (s) -> "<b>#{s}</b>"
+  }
+```
+
 You can pass or assign the following options to a Toffee engine:
 
 ### Engine Options
@@ -9,11 +41,6 @@ You can pass or assign the following options to a Toffee engine:
 * `minimize: bool` (default = false): Toffee will minimize the JavaScript using uglify-js inside the renderer. This typically isn't something you want to do, as it's more computationally intensive to compile a template with no performance gains.  However it exists because the command line `toffee` program can use it for generating smaller browser-side templates.
 * `autoEscape: bool` (default = true): If you set this to false, in Toffee mode, `#{}` regions won't be escaped for HTML safety.
 
-### Render Options
-
-Passed as vars to a template:
-
-* `escape: function` : If you pass your own escape function (and leave autoEscape on in the engine), it will be used instead of the default. Your escape function should expect and return a string. Examples follow.
 
 ## Examples
 
@@ -55,17 +82,6 @@ engine = new toffee.engine {
 }
 ```
 
-### Overriding the escape function in a call to render
-
-For some classy reason, let's say you want to bold every var published to the page, and you don't want to worry about HTML safety:
-
-```coffee-script
-engine.render 'foo.toffee', {
-  title: "My test page"
-  escape: (s) -> "<b>#{s}</b>"
-}, (err, res) ->
-  # do something with err, res
-```
 
 ## See Also
 
