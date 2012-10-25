@@ -10,3 +10,4 @@ Welcome to the toffee wiki.
  * [Using Toffee in Express 3](https://github.com/malgorithms/toffee/wiki/Express3-Usage)
  * [Using Toffee in Express 2](https://github.com/malgorithms/toffee/wiki/Express2-Usage)
  * [Using Toffee in the Browser](https://github.com/malgorithms/toffee/wiki/Browser-Usage)
+ * [Advanced Options](https://github.com/malgorithms/toffee/wiki/Advanced-Options)
