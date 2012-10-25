@@ -30,6 +30,8 @@ engine.render 'foo.toffee', {
 
 ## Engine Advanced Options
 
+When you're creating your own engine, you can pass the following attributes. You can also reassign them to an already existing engine, such as `toffee.expressEngine`. 
+
 ### Engine Options
 
 * `prettyPrintErrors: bool`  (default = true):  by default, if Toffee hits an error while rendering, it will pretty print a stack trace and overlay it on the resulting page. And it will fake a "good" result, calling back with null, res.  Setting this to false calls back with (err) instead.
