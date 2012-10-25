@@ -58,7 +58,8 @@ engine = new toffee.engine {
 ### Overriding the escape function in a call to render
 
 For some classy reason, let's say you want to bold every var published to the page, and you don't want to worry about HTML safety:
-```
+
+```coffee-script
 engine.render 'foo.toffee, {
   title: "My test page"
   escape: (s) -> "<b>#{s}</b>"
