@@ -1,10 +1,9 @@
 ## Render Advanced Options
 
-Passing these to a template is special:
 
-* `escape: function` : If you pass your own escape function (and leave autoEscape on in the engine), it will be used instead of the default. Your escape function should expect and return a string. Examples follow.
+* `escape: function` : If you pass your own escape function (and leave autoEscape=true in the engine), your escape will override the default. 
 
-### Render Examples
+### Example
 
 Let's say you want to bold every var published to the page, and you don't want to worry about HTML safety:
 
