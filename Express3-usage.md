@@ -35,5 +35,6 @@ Inside your layout file, to print the body, do this:
 
 ## See Also
 
+ * [Advanced Options](https://github.com/malgorithms/toffee/wiki/Advanced-Options)
  * [Wiki Home](https://github.com/malgorithms/toffee/wiki/Home)
  * [Readme.md](https://github.com/malgorithms/toffee/blob/master/README.md)
