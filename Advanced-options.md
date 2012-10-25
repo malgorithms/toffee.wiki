@@ -1,4 +1,4 @@
-### Render Options
+## Render Advanced Options
 
 Passing these to a template is special:
 
@@ -8,6 +8,19 @@ Passing these to a template is special:
 
 Let's say you want to bold every var published to the page, and you don't want to worry about HTML safety:
 
+If you're using Express, just assign a variable, 'escape', when calling res.render:
+
+```coffee-script
+# Express 3.x
+exports.index = (req, res) ->
+  res.render 'index', { 
+    title: 'Express' 
+    escape: (s) -> "<b>#{s}</b>"
+  }
+```
+
+Or, if you've rolled your own Toffee engine and are calling render yourself:
+
 ```coffee-script
 engine.render 'foo.toffee', {
   title: "My test page"
@@ -16,21 +29,7 @@ engine.render 'foo.toffee', {
   # do something with err, res
 ```
 
-Or, if you're using Express, just assign a variable, 'escape' in your route
-
-```coffee-script
-#
-# GET home page. index.js
-#
-
-exports.index = (req, res) ->
-  res.render 'index', { 
-    title: 'Express' 
-    escape: (s) -> "<b>#{s}</b>"
-  }
-```
-
-You can pass or assign the following options to a Toffee engine:
+## Engine Advanced Options
 
 ### Engine Options
 
