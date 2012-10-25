@@ -5,7 +5,7 @@
 
 ### Example
 
-Let's say you want to bold every var published to the page, and you don't want to worry about HTML safety:
+Let's say you want to bold every var published to the page, and you don't want to worry about HTML safety.
 
 If you're using Express, just assign a variable, 'escape', when calling res.render:
 
