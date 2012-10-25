@@ -6,9 +6,9 @@ You can pass or assign the following options to a Toffee engine:
 * `additionalErrorHandler: function`: If Toffee encounters a render error, it will call your function with three parameters: (plaintext stack trace, html stack trace, and filename (if available). We use that setting instead of prettyLogHtml to customize how its logged. You could use have this email your staff when in production, for example. Whatever.
 * `minimize: bool` (default = false): Toffee will minimize the JavaScript using uglify-js inside the renderer. This typically isn't something you want to do, as it's more computationally intensive to compile a template with no performance gains.  However it exists because the command line `toffee` program can use it for generating smaller browser-side templates.
 
-## Examples in Express 3
+## Examples
 
-### using the built-in engine:
+### Express 3: custom logging
 
 ```coffee-script
 toffee    = require 'toffee'
@@ -19,9 +19,17 @@ toffee.expressEngine.additionalErrorHandler = (pretty_text, pretty_html, file_na
     console.log "Oh shit: #{err_line}"
 ```
 
-### using an engine that you make yourself
+### general NodeJS (with a custom engine)
 
-
+```coffee-script
+toffee = require 'toffee'
+engine = new toffee.engine {
+   prettyLogErrors: false
+   additionalErrorHandler: (pretty_text, pretty_html, file_name) ->
+      for err_line in pretty_text.split "\n"
+        console.log "Oh shit: #{err_line}"
+}
+```
 
 ## See Also
 
