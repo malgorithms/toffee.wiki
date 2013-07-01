@@ -10,6 +10,11 @@ If you haven't yet, install the `toffee` module:
 
 ## Usage - You Have Lots of Options
 
+### 0. Using it with Express
+
+For convenience, just read [Using Toffee in Express](https://github.com/malgorithms/toffee/wiki/Home). You
+can return to this page if you want to customize Toffee, but setup with Express is designed to be easy.
+ 
 ### 1. Creating an engine and using it.
 
 An engine is a layer on top of Toffee's publishing that takes care of monitoring files, caching, pretty-printing errors, and managing some global preferences. It's what you typically want in a website project. (Note if you're using Express you can jump to [Using Toffee in Express](https://github.com/malgorithms/toffee/wiki/Home).)
