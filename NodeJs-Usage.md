@@ -8,13 +8,13 @@ If you haven't yet, install the `toffee` module:
 > npm install -g toffee
 ```
 
-### If you're using Express
+## Usage - You Have Lots of Options
 
-Hold on!  Just read [Using Toffee in Express](https://github.com/malgorithms/toffee/wiki/Home), which probably has what you need. Then come back here if you ever want direct access to publishing, independent of Express's calls to Toffee.
+### 1. Creating an engine and using it.
 
-## Usage
+An engine is a layer on top of Toffee's publishing that takes care of monitoring files, caching, pretty-printing errors, and managing some global preferences. It's what you typically want in a website project. (Note if you're using Express you can jump to [Using Toffee in Express](https://github.com/malgorithms/toffee/wiki/Home).)
 
-### Creating an engine and using it.
+Here's an example of creating an engine and using it to publish a file:
 
 ```coffee-script
 toffee = require 'toffee'
@@ -27,9 +27,9 @@ engine.render 'some-file-2.toffee', {}, (err, res) -> console.log res
 
 ```
 
-**Important:** The engine is responsible for managing preferences and caching your templates, so don't create a new engine every time you render. 
+**Important:** The engine is responsible for managing preferences and caching your templates, so don't create a new engine every time you render.
 
-### Engine options:
+#### Engine options:
 
 You have a bunch of options with your engine (how to handle errors, verbosity, all kinds of stuff). Follow the "Advanced Options" link at the bottom to read more.
 
@@ -45,7 +45,7 @@ engine = new toffee.engine {
 When `prettyPrintErrors` is true (the default), template compiling and runtime errors are packaged  up into pretty html and put into `res` instead of `err`.  
 
 
-### Skipping the engine creation
+### 2. Skipping the engine creation, and using the default one
 
 You can access the default engine directly with `toffee.render`
 
@@ -53,6 +53,45 @@ You can access the default engine directly with `toffee.render`
 toffee = require 'toffee'
 toffee.render 'foo.toffee', {title: "bar"}, (err, res) -> console.log res
 ```
+
+### 3. Creating a 'view' which exposes a run function.
+
+If an engine is more than you want, you can simply compile templates yourself. A template in Toffee is called a 'view' and it's easy to build and use:
+
+```coffee-script
+
+v = new toffee.view '''
+
+  Dear #{name},
+     Here be some odd numbers: 
+       #{(x for x in [1...20] by 2).join ', '}
+
+'''
+
+[err, res] = v.run {name: "Chris"}
+```
+
+If you want, you can pass view.run a `partial` function, so your views can include other views.
+
+```
+[err, res] = v.run {
+   name:    "Chris"
+   partial: (filename, vars) -> "Do something with #{filename} and #{vars} that returns a string"
+}
+```
+
+Of course, you can pass whatever functions you want, not just `partial`.
+
+### 4. The simplest of all: compileStr
+
+A convenience function, `compileStr` wraps around creating a view and returning its run function. Here's the simplest way to compile a string template in Toffee.
+
+```coffee-script
+fn = toffee.compileStr 'Hi there, #{name}'
+[err, res] = fn {name: 'Spiderman'}
+```
+
+
 
 ## See Also
 
