@@ -1,9 +1,8 @@
 ## Render Advanced Options
 
+### Custom `escape` function 
 
-* `escape: function` : If you pass your own escape function (and leave autoEscape=true in the engine), your escape will override the default. 
-
-### Example
+If you pass your own escape function (and leave autoEscape=true in the engine), your escape will override the default. 
 
 Let's say you want to bold every var published to the page, and you don't want to worry about HTML safety.
 
@@ -18,15 +17,22 @@ exports.index = (req, res) ->
   }
 ```
 
-Or, if you've rolled your own Toffee engine and are calling render yourself:
+Alternatively, you can selectively pass an `escape` function into individual partials.
+
+### Custom `postProcess` function 
+
+You can do extra things with your Toffee output. 
 
 ```coffee-script
-engine.render 'foo.toffee', {
-  title: "My test page"
-  escape: (s) -> "<b>#{s}</b>"
-}, (err, res) ->
-  # do something with err, res
+# Express 3.x
+exports.index = (req, res) ->
+  res.render 'index', { 
+    title: 'Express' 
+    postProcess: (s) -> (c for c in s by -1).join "" # reverses the output! why?
+  }
 ```
+
+A good use of post-processing might be to hunt for code and highlight it server-side, rather than doing it on the client's browser.
 
 ## Engine Advanced Options
 
